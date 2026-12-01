@@ -1,0 +1,50 @@
+# Move this file to .github/workflows/sky.yml (GitHub only runs workflows from that folder).
+name: Paint the sky
+
+# Redraws the profile art every morning (06:17 in Guayaquil) so the ridge in the
+# banner follows my real GitHub activity. It only commits when the data changed.
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sky/build.py"
+      - "sky/glyphs.json"
+      - ".github/workflows/sky.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sky
+  cancel-in-progress: true
+
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paint
+        run: python sky/build.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+
+      - name: Commit if the sky changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets sky
+          if git diff --cached --quiet; then
+            echo "Same sky as yesterday."
+          else
+            git commit -m "Repaint the sky"
+            git push
+          fi

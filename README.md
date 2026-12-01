@@ -1,47 +1,62 @@
-# Hi, I'm Damond 👋
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="Damond Rivera. I measure what happens on the web, and build small tools for the hours around it. The horizon is my GitHub activity over the last 24 weeks.">
+</picture>
 
-I'm a **digital analytics & tracking specialist** based in Guayaquil, Ecuador, with ~4 years of hands-on experience implementing **Google Tag Manager** and **GA4**. I turn business questions into clean, reliable measurement — tag plans, event tracking, dataLayer design, and reporting people can actually trust and act on.
+I'm a digital analytics and tracking specialist in Guayaquil, Ecuador. For about four years I've been implementing **Google Tag Manager** and **GA4**: tag plans, dataLayer design, event tracking, and the QA that makes the numbers worth trusting.
 
-That specialist core sits inside a broader analytical profile: a background in International Trade (Comercio Exterior), growing depth in **SQL** and data visualization, and a builder's habit of automating whatever slows the work down. I'm steadily moving toward the full data & BI side, working toward a master's in **business intelligence & data science** with a focus on sustainable, ethical use of data.
+Outside the container, I build things. Desktop tools, automations that take the repetitive half out of a job, and a timer that watches the sun go down. I studied International Trade, I'm working toward a master's in business intelligence and data science, and I care about using data in a way that respects the people behind it.
 
-## 📌 Featured work — one system, three repositories
+## What I've built
 
-I built my portfolio as a single pipeline split across three repos, each covering one stage of the same data lifecycle. They share the GA4 event schema on purpose.
+### [Gloam](https://github.com/damondrc/gloam)
 
-| Stage | Project | What it shows |
-|---|---|---|
-| **Collection** | **[portfolio-analytics](https://damondrc.github.io/portfolio-analytics)** | GTM + GA4 implementation on a multi-page SaaS demo: ecommerce dataLayer, Consent Mode v2, a formal measurement plan, GTM governance, and **7 documented bugs** with diagnosis and fix. |
-| **Analysis** | **[ecommerce-funnel-analysis](https://github.com/damondrc/ecommerce-funnel-analysis)** · [live dashboard](https://public.tableau.com/app/profile/damond.rivera/viz/E-commerceConversionFunnelQ22026/EmbudodeconversinQ22026) | 80k simulated GA4-style events → SQL funnel analysis → Tableau Public. Finds where the funnel leaks and why mobile converts 4× worse than desktop. |
-| **Activation** | **[ga4-reporting-automation](https://damondrc.github.io/ga4-reporting-automation)** | Python + GA4 Data API + GitHub Actions: a weekly report that regenerates and republishes itself, with automated data-quality checks. |
+<p align="center"><a href="https://github.com/damondrc/gloam"><img src="https://raw.githubusercontent.com/damondrc/gloam/main/docs/media/portrait.gif" width="600" alt="Gloam running in the corner of a desktop, with the sun setting over its horizon"></a></p>
 
-**Why it's worth a look:** the reporting layer caught two collection defects that were invisible in GA4's own interface — a phantom event firing on every page load, and an event lost to a race with page navigation. Both are documented end to end, from the anomaly in the data to the fix in the container.
+A floating focus timer that lives in the corner of your screen. While you focus, the sun sets over the horizon. On a break, the moon rises.
 
-## 🔭 What I'm working on
+Pick a horizon (water, a city skyline or a mountain ridge), lock it so clicks pass through, shrink it to compact mode, or play music from a local folder, FLAC included. Alert sounds are synthesized, so nothing is bundled. No accounts, no network, no tracking. Yes, from a tracking specialist.
 
-- **Analytics implementation:** GTM containers, GA4 event & conversion tracking, dataLayer design, Consent Mode v2, and tag QA/debugging.
-- **Measurement as code:** treating instrumentation like software — a measurement plan as the source of truth, container exports in version control, and automated dataLayer contract tests running in CI on every push.
-- **Automation:** scheduled pipelines with GitHub Actions, headless-browser tooling with Playwright, and reports that publish themselves.
-- **Leveling up my data stack:** SQL / MySQL (IBM certificate track), BigQuery on raw GA4 exports, and progressively deeper analytics & BI work.
+Built with Tauri 2, Svelte 5 and TypeScript. A few megabytes, for Windows and Linux. [Download the latest release](https://github.com/damondrc/gloam/releases/latest).
 
-## 🛠️ Tech I work with
+### One analytics pipeline, three repositories
 
-**Analytics & Tracking**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline.svg">
+  <img src="assets/pipeline-light.svg" width="100%" alt="Collection: portfolio-analytics. Analysis: ecommerce-funnel-analysis. Activation: ga4-reporting-automation.">
+</picture>
 
-![Google Analytics 4](https://img.shields.io/badge/Google%20Analytics%204-E37400?style=flat&logo=googleanalytics&logoColor=white) ![Google Tag Manager](https://img.shields.io/badge/Google%20Tag%20Manager-246FDB?style=flat&logo=googletagmanager&logoColor=white) ![Consent Mode v2](https://img.shields.io/badge/Consent%20Mode%20v2-4285F4?style=flat&logo=google&logoColor=white)
+My analytics portfolio is a single data lifecycle split into three stages, sharing one GA4 event schema on purpose.
 
-**Data & BI**
+- **[portfolio-analytics](https://damondrc.github.io/portfolio-analytics)** instruments a multi-page SaaS demo with GTM and GA4: an ecommerce dataLayer, Consent Mode v2, a formal measurement plan, container governance, and seven documented bugs with diagnosis and fix.
+- **[ecommerce-funnel-analysis](https://github.com/damondrc/ecommerce-funnel-analysis)** takes 80k GA4-style events through a SQL funnel into a [Tableau Public dashboard](https://public.tableau.com/app/profile/damond.rivera/viz/E-commerceConversionFunnelQ22026/EmbudodeconversinQ22026), and finds why mobile converts four times worse than desktop.
+- **[ga4-reporting-automation](https://damondrc.github.io/ga4-reporting-automation)** uses Python, the GA4 Data API and GitHub Actions to rebuild and republish a weekly report, with data-quality checks built in.
 
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=mysql&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-00758F?style=flat&logo=mysql&logoColor=white) ![BigQuery](https://img.shields.io/badge/BigQuery-669DF6?style=flat&logo=googlebigquery&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?style=flat&logo=pandas&logoColor=white) ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black) ![Tableau](https://img.shields.io/badge/Tableau-E97627?style=flat&logo=tableau&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-217346?style=flat&logo=microsoftexcel&logoColor=white)
+The reporting stage caught two collection defects that GA4's own interface never showed: a phantom event firing on every page load, and an event lost in a race with page navigation. Both are documented end to end, from the anomaly in the data to the fix in the container.
 
-**Web**
+## On the workbench
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+**A report generator for people who don't write scripts** <sub>private, in progress</sub><br>
+A Windows desktop app that turns an Excel sheet and a sample Word document into finished reports. You click the words in the sample that should change, map them to columns, and save it as a template you reuse every period. It started as a Python script for my own monthly paperwork.
 
-**Dev & Automation**
+**Measurement as code.** A measurement plan as the source of truth, container exports in version control, and dataLayer contract tests running in CI on every push.
 
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)
+**Deeper into data.** SQL and MySQL through the IBM certificate track, and BigQuery on raw GA4 exports.
 
-## 📫 Get in touch
+**This page.** The hills in the banner are my real GitHub activity. A GitHub Action redraws the sky every morning, and only commits when the data moved.
 
-- 💼 LinkedIn: [damondrc](https://www.linkedin.com/in/damondrc)
-- 📧 Email: damondrc99@gmail.com
+## Tools
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg">
+  <img src="assets/stack-light.svg" width="100%" alt="Measure: Google Analytics 4, Google Tag Manager, Consent Mode v2, dataLayer design, tag QA. Analyze: SQL, MySQL, BigQuery, Python, pandas, Tableau, Power BI, Excel. Build: TypeScript, Svelte, Tauri, JavaScript, HTML, CSS, Godot. Automate: GitHub Actions, Playwright, Python, Git, Linux.">
+</picture>
+
+## Say hello
+
+[LinkedIn](https://www.linkedin.com/in/damondrc) or [damondrc99@gmail.com](mailto:damondrc99@gmail.com). I answer in English or Spanish.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer.svg">
+  <img src="assets/footer-light.svg" width="100%" alt="A moon over calm water in dark mode, a low sun in light mode. Thanks for stopping by. See you around!">
+</picture>

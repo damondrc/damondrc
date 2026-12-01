@@ -13,23 +13,26 @@ import re
 
 from textpath import measure, text_path
 
-SERIF_LIGHT, SERIF, SERIF_IT, MONO = "fraunces:300:normal", "fraunces:400:normal", "fraunces:300:italic", "ibm-plex-mono:400:normal"
+SERIF_LIGHT, SERIF, SERIF_IT, SERIF_IT4, MONO = "fraunces:300:normal", "fraunces:400:normal", "fraunces:300:italic", "fraunces:400:italic", "ibm-plex-mono:400:normal"
 
 TEXTS = {
     "name": ("Damond Rivera", SERIF_LIGHT, 92, -1.5),
-    "tag1": ("I measure what happens on the web,", SERIF_IT, 27, 0),
-    "tag2": ("and build small tools for the hours around it.", SERIF_IT, 27, 0),
-    "caption": ("this ridge is my GitHub activity over the last 24 weeks", MONO, 12.5, 0),
+    "tag1": ("I measure what happens on the web,", SERIF_IT4, 31, 0),
+    "tag2": ("and build small tools for the hours around it.", SERIF_IT4, 31, 0),
+    "caption": ("this ridge is my GitHub activity over the last 24 weeks", MONO, 16, 0),
     "footer": ("Thanks for stopping by. See you around!", SERIF_IT, 28, 0),
-    "stage1": ("Collection", SERIF, 42, -0.4),
-    "stage2": ("Analysis", SERIF, 42, -0.4),
-    "stage3": ("Activation", SERIF, 42, -0.4),
-    "repo1": ("portfolio-analytics", MONO, 18, 0),
-    "repo2": ("ecommerce-funnel-analysis", MONO, 18, 0),
-    "repo3": ("ga4-reporting-automation", MONO, 18, 0),
-    "desc1": ("GTM and GA4 on a SaaS demo", SERIF_LIGHT, 23, 0),
-    "desc2": ("80k events, a SQL funnel, Tableau", SERIF_LIGHT, 23, 0),
-    "desc3": ("a weekly report that rebuilds itself", SERIF_LIGHT, 23, 0),
+    "stage1": ("Collection", SERIF, 48, -0.5),
+    "stage2": ("Analysis", SERIF, 48, -0.5),
+    "stage3": ("Activation", SERIF, 48, -0.5),
+    "repo1": ("portfolio-analytics", MONO, 21, 0),
+    "repo2": ("ecommerce-funnel-analysis", MONO, 21, 0),
+    "repo3": ("ga4-reporting-automation", MONO, 21, 0),
+    "desc1a": ("GTM and GA4", SERIF_LIGHT, 27, 0),
+    "desc1b": ("on a SaaS demo", SERIF_LIGHT, 27, 0),
+    "desc2a": ("80k events, a SQL", SERIF_LIGHT, 27, 0),
+    "desc2b": ("funnel, Tableau", SERIF_LIGHT, 27, 0),
+    "desc3a": ("a weekly report", SERIF_LIGHT, 27, 0),
+    "desc3b": ("that rebuilds itself", SERIF_LIGHT, 27, 0),
 }
 STACK = {
     "Measure": ["Google Analytics 4", "Google Tag Manager", "Consent Mode v2", "dataLayer design", "Tag QA"],

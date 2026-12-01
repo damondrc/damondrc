@@ -108,20 +108,30 @@ def banner(weeks, mode):
     rng = random.Random(7)
     top = max(weeks) or 1
     n = len(weeks)
-    pts = [(i * W / (n - 1), 388 - math.sqrt(v / top) * 138) for i, v in enumerate(weeks)]
-    # the sun sits behind the busiest of the recent weeks, clear of the title
-    recent = [p for p in pts if p[0] >= 840]
-    px, py = min(recent, key=lambda p: p[1])
-    SX = min(max(px, 880), 1100)
+    # quiet weeks rest above the caption; the busiest week stays clear of the tagline
+    pts = [(i * W / (n - 1), 372 - math.sqrt(v / top) * 104) for i, v in enumerate(weeks)]
+
+    def ridge_y(x):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if x0 <= x <= x1:
+                t = (x - x0) / (x1 - x0)
+                return y0 + (y1 - y0) * (3 * t * t - 2 * t * t * t)
+        return pts[-1][1]
+
+    # the sun sets behind the busiest of the recent weeks, clear of the title
+    recent = [p for p in pts if 880 <= p[0] <= 1100] or [(1000, ridge_y(1000))]
+    px, _ = min(recent, key=lambda p: p[1])
+    SX = px
+    py = min(ridge_y(SX + dx) for dx in (-40, 0, 40))
     SY = py - (46 if dark else 92)
     ridge = smooth(pts)
     fill = ridge + f" L{W},{H} L0,{H} Z"
     dots = "".join(f'<circle class="e" cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{STAR if dark else "#FFF6E8"}" '
                    f'style="animation-delay:-{i * 0.7:.1f}s"/>' for i, (x, y) in enumerate(pts[1:-1], 1))
     cloud_spec = [(SX - 140, SY - 55, 150, 6), (SX + 100, SY - 77, 95, 5), (SX - 250, SY - 9, 120, 5),
-                  (SX + 140, SY - 23, 80, 4), (640, 268, 170, 7), (SX - 70, SY + 33, 70, 4)]
+                  (SX + 140, SY - 23, 80, 4), (640, 280, 170, 7), (SX - 70, SY + 33, 70, 4)]
     if not dark:
-        cloud_spec = [(x, y - 30, rx, ry) for x, y, rx, ry in cloud_spec[:4]] + [(560, 262, 190, 8), (300, 300, 120, 5)]
+        cloud_spec = [(x, y - 30, rx, ry) for x, y, rx, ry in cloud_spec[:4]] + [(560, 280, 190, 8), (300, 306, 120, 5)]
     # keep clouds out of the title block (with room for the light-mode drift)
     cloud_spec = [(max(x, 780 + rx), y, rx, ry) if y < 255 else (x, y, rx, ry) for x, y, rx, ry in cloud_spec]
     clouds = "".join(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rx}" ry="{ry}" fill="url(#cloud)" filter="url(#soft)"/>'
@@ -191,34 +201,48 @@ def banner(weeks, mode):
     body = (f'{defs}<g clip-path="url(#card)">{sky_layers}'
             f'<path d="{fill}" fill="url(#ground)"/>{rim}'
             f'<path d="{ridge}" fill="none" stroke="{ROSE}" stroke-opacity=".25" stroke-width="1.2"/>{dots}'
-            f'{T("name", 64, 150, ink)}{T("tag1", 68, 200, sub, opacity=.88)}{T("tag2", 68, 236, sub, opacity=.88)}'
-            f'{T("caption", W - 40, 404, STAR, "end", .55 if dark else .7)}</g>')
+            f'{T("name", 64, 150, ink)}{T("tag1", 68, 207, sub, opacity=.96)}{T("tag2", 68, 247, sub, opacity=.96)}'
+            f'{T("caption", W - 40, 406, STAR, "end", .82 if dark else .9)}</g>')
     label = ("Damond Rivera. I measure what happens on the web, and build small tools for the hours around it. "
              f"The horizon is my GitHub activity over the last {len(weeks)} weeks.")
     return svg(W, H, label, "Damond Rivera", style, body)
 
 
-# ------------------------------------------------------------------ pipeline
-def pipeline(mode):
-    W, H, LINE = 1200, 300, 150
+# ------------------------------------------------------------------ pipeline cards
+# Three cards, one per repository. A data point leaves the first station, crosses
+# the gap into the next card and comes to rest at the last one, on a shared 9s clock.
+DOT_KEYS = [
+    "0%{transform:translateX(0);opacity:0}3%{opacity:1}22%{transform:translateX(200px);opacity:1}22.1%,100%{transform:translateX(200px);opacity:0}",
+    "0%,22%{transform:translateX(0);opacity:0}22.5%{opacity:1}55%{transform:translateX(400px);opacity:1}55.1%,100%{transform:translateX(400px);opacity:0}",
+    "0%,55%{transform:translateX(0);opacity:0}55.5%{opacity:1}77%{transform:translateX(200px);opacity:1}86%,100%{transform:translateX(200px);opacity:0}",
+]
+PULSE_AT = [1, 38.5, 77]
+
+
+def card(i, mode):
+    W, H, LINE, CX = 400, 350, 140, 200
     dark = mode == "dark"
-    c = dict(bg1=NIGHT, bg2="#2A2450", line=DUSK, chev=DUSK, dot=EMBER, halo=.16, name=STAR, repo=ROSE, desc=STAR, ev=STAR) if dark else \
-        dict(bg1="#F1EDF9", bg2="#FBF0EB", line="#CFC4E2", chev="#B6A9D1", dot="#E8894A", halo=.2, name=NIGHT, repo="#A3486F", desc="#3A3062", ev="#E8894A")
-    parts = []
-    for i, x in enumerate([200, 600, 1000], 1):
-        parts.append(T(f"stage{i}", x, 106, c["name"], "middle"))
-        parts.append(f'<circle cx="{x}" cy="{LINE}" r="22" fill="{c["dot"]}" opacity="{c["halo"]}"/><circle cx="{x}" cy="{LINE}" r="9" fill="{c["dot"]}"/>')
-        parts.append(T(f"repo{i}", x, 204, c["repo"], "middle"))
-        parts.append(T(f"desc{i}", x, 242, c["desc"], "middle", .82 if dark else .9))
-    chev = "".join(f'<path d="M{m - 5},{LINE - 7} L{m + 4},{LINE} L{m - 5},{LINE + 7}" fill="none" stroke="{c["chev"]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' for m in (400, 800))
-    style = (".ev{animation:travel 7s cubic-bezier(.45,0,.55,1) infinite}"
-             "@keyframes travel{0%{transform:translateX(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateX(800px);opacity:0}}")
+    c = dict(bg1=NIGHT, bg2="#2A2450", edge="#3A3366", line=DUSK, dot=EMBER, name=STAR, repo=ROSE, desc=STAR, ev=STAR, icon=STAR) if dark else \
+        dict(bg1="#F1EDF9", bg2="#FBF0EB", edge="#DDD3EC", line="#CFC4E2", dot="#E8894A", name=NIGHT, repo="#A3486F", desc="#3A3062", ev="#E8894A", icon=NIGHT)
+    n = i + 1
+    t = PULSE_AT[i]
+    style = (f".ev{{animation:go 9s linear infinite}}@keyframes go{{{DOT_KEYS[i]}}}"
+             f".halo{{transform-origin:{CX}px {LINE}px;animation:pulse 9s ease-out infinite}}"
+             f"@keyframes pulse{{0%,{max(t - .1, 0)}%{{transform:scale(1);opacity:.18}}{t + 4}%{{transform:scale(1.8);opacity:.32}}{t + 12}%,100%{{transform:scale(1);opacity:.18}}}}")
+    start = CX if i == 0 else 0
+    icon = (f'<g transform="translate(354 30)" fill="none" stroke="{c["icon"]}" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M10 2 H16 V8"/><path d="M16 2 L8 10"/><path d="M13 11 V16 H2 V5 H7"/></g>')
     body = (f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c["bg1"]}"/><stop offset="1" stop-color="{c["bg2"]}"/></linearGradient></defs>'
-            f'<rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>'
-            f'<line x1="90" y1="{LINE}" x2="1110" y2="{LINE}" stroke="{c["line"]}" stroke-width="2"/>{chev}{"".join(parts)}'
-            f'<circle class="ev" cx="200" cy="{LINE}" r="4.5" fill="{c["ev"]}"/>')
-    return svg(W, H, "Three repositories as one pipeline: Collection (portfolio-analytics), Analysis (ecommerce-funnel-analysis), Activation (ga4-reporting-automation).",
-               "One pipeline, three repositories", style, body)
+            f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="18" fill="url(#bg)" stroke="{c["edge"]}" stroke-width="1.5"/>{icon}'
+            f'{T(f"stage{n}", CX, 92, c["name"], "middle")}'
+            f'<line x1="0" y1="{LINE}" x2="{W}" y2="{LINE}" stroke="{c["line"]}" stroke-width="2"/>'
+            f'<circle class="halo" cx="{CX}" cy="{LINE}" r="22" fill="{c["dot"]}" opacity=".18"/><circle cx="{CX}" cy="{LINE}" r="9" fill="{c["dot"]}"/>'
+            f'{T(f"repo{n}", CX, 198, c["repo"], "middle")}'
+            f'{T(f"desc{n}a", CX, 248, c["desc"], "middle", .85 if dark else .92)}{T(f"desc{n}b", CX, 284, c["desc"], "middle", .85 if dark else .92)}'
+            f'<circle class="ev" cx="{start}" cy="{LINE}" r="5" fill="{c["ev"]}"/>')
+    stage, repo = G[f"stage{n}"]["text"], G[f"repo{n}"]["text"]
+    desc = G[f"desc{n}a"]["text"] + " " + G[f"desc{n}b"]["text"]
+    return svg(W, H, f"{stage}: {repo}, {desc}. Opens the project.", f"{stage}: {repo}", style, body)
 
 
 # ------------------------------------------------------------------ stack
@@ -314,7 +338,8 @@ if __name__ == "__main__":
     os.makedirs(ASSETS, exist_ok=True)
     weeks = load_weeks()
     for mode in ("dark", "light"):
-        art = {"banner": banner(weeks, mode), "pipeline": pipeline(mode), "stack": stack(mode), "footer": footer(mode)}
+        art = {"banner": banner(weeks, mode), "stack": stack(mode), "footer": footer(mode)}
+        art.update({f"pipeline-{i + 1}": card(i, mode) for i in range(3)})
         for name, content in art.items():
             suffix = "" if mode == "dark" else "-light"
             with open(os.path.join(ASSETS, f"{name}{suffix}.svg"), "w") as f:

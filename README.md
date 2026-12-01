@@ -21,12 +21,13 @@ Built with Tauri 2, Svelte 5 and TypeScript. A few megabytes, for Windows and Li
 
 ### One analytics pipeline, three repositories
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline.svg">
-  <img src="assets/pipeline-light.svg" width="100%" alt="Collection: portfolio-analytics. Analysis: ecommerce-funnel-analysis. Activation: ga4-reporting-automation.">
-</picture>
+<p align="center">
+<a href="https://damondrc.github.io/portfolio-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-1.svg"><img src="assets/pipeline-1-light.svg" width="32%" alt="Collection: portfolio-analytics, GTM and GA4 on a SaaS demo"></picture></a>
+<a href="https://github.com/damondrc/ecommerce-funnel-analysis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-2.svg"><img src="assets/pipeline-2-light.svg" width="32%" alt="Analysis: ecommerce-funnel-analysis, 80k events, a SQL funnel, Tableau"></picture></a>
+<a href="https://damondrc.github.io/ga4-reporting-automation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-3.svg"><img src="assets/pipeline-3-light.svg" width="32%" alt="Activation: ga4-reporting-automation, a weekly report that rebuilds itself"></picture></a>
+</p>
 
-My analytics portfolio is a single data lifecycle split into three stages, sharing one GA4 event schema on purpose.
+My analytics portfolio is a single data lifecycle split into three stages, sharing one GA4 event schema on purpose. Each card opens its project.
 
 - **[portfolio-analytics](https://damondrc.github.io/portfolio-analytics)** instruments a multi-page SaaS demo with GTM and GA4: an ecommerce dataLayer, Consent Mode v2, a formal measurement plan, container governance, and seven documented bugs with diagnosis and fix.
 - **[ecommerce-funnel-analysis](https://github.com/damondrc/ecommerce-funnel-analysis)** takes 80k GA4-style events through a SQL funnel into a [Tableau Public dashboard](https://public.tableau.com/app/profile/damond.rivera/viz/E-commerceConversionFunnelQ22026/EmbudodeconversinQ22026), and finds why mobile converts four times worse than desktop.
